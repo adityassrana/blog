@@ -474,4 +474,27 @@ table td { text-overflow: ellipsis; overflow: hidden; max-width: 15em; }
 /* Responsive design for mobile */
 @media screen and (max-width: 768px) { .post-card { display: block; } .post-card-image { display: block; width: 100%; text-align: center; padding-bottom: 0.5rem; } .post-card-content { display: block; width: 100%; padding-top: 0.5rem; } }
 
+/* ScrollSpy floating table of contents */
+html { scroll-behavior: smooth; }
+
+#scrollspy-toc { position: fixed; top: 6rem; right: 1rem; width: 210px; max-height: calc(100vh - 8rem); overflow-y: auto; font-size: 0.82rem; line-height: 1.4; border-left: 2px solid #e8e8e8; padding-left: 0.85rem; z-index: 10; }
+
+#scrollspy-toc .toc-title { font-weight: 700; margin-bottom: 0.5rem; color: #424242; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.04em; }
+
+#scrollspy-toc ul { list-style: none; margin: 0; padding: 0; }
+
+#scrollspy-toc li { margin-bottom: 0.4rem; }
+
+#scrollspy-toc li.toc-h3 { padding-left: 0.75rem; font-size: 0.78rem; }
+
+#scrollspy-toc a { color: #5f6368; text-decoration: none; display: block; transition: color 0.15s ease; }
+
+#scrollspy-toc a:hover { color: #111111; }
+
+#scrollspy-toc a.active { color: #2a7ae2; font-weight: 600; }
+
+@media screen and (max-width: 1320px) { #scrollspy-toc { display: none; } }
+
+@media screen and (min-width: 1412px) { #scrollspy-toc { right: calc(50vw - 690px); } }
+
 /*# sourceMappingURL=style.css.map */
