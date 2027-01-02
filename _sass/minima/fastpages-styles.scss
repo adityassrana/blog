@@ -3,11 +3,10 @@
 
 // Center images in blog posts with proper alignment
 .post img {
-        display: block;
-        // border:1px solid #021a40;
-        vertical-align: top;
-        margin-left: auto;
-        margin-right: auto;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.8rem auto;
 }
 
 // Keep emoji images inline with text instead of block-level
@@ -19,9 +18,11 @@ img.emoji{
 // Style image captions with centered, smaller, italic text
 .post figcaption {
   text-align: center;
-  font-size: .8rem;
+  font-size: 0.85rem;
   font-style: italic;
-  color: light-grey;
+  color: #777;
+  line-height: 1.5;
+  margin-top: -1rem;
 }
 
 // Make post links use normal font weight instead of bold
@@ -30,31 +31,38 @@ img.emoji{
 }
 
 // Adjust top margins for heading hierarchy - larger headings get more space
-h1 {
-    margin-top:2.5rem !important;
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 2rem;
 }
 
-h2 {
-    margin-top:2rem !important;      
+.post-content h1 {
+  margin-top: 2.5rem;
 }
 
-h3, h4 {
-    margin-top:1.5rem !important;      
+.post-content h2 {
+  margin-top: 2rem;
 }
 
-// Add consistent spacing above and below paragraphs
-p {
-    margin-top:1rem !important; 
-    margin-bottom:1rem !important;   
+.post-content h3,
+.post-content h4 {
+  margin-top: 1.5rem;
 }
 
-// Use normal font weight for headings and ensure code in headings matches heading size
-h1, h2, h3, h4 {
-    font-weight: normal !important;
-    margin-bottom:0.5rem !important;  
-    code {
-      font-size: 100%;
-    }
+.post-content h1 code,
+.post-content h2 code,
+.post-content h3 code,
+.post-content h4 code {
+  font-size: inherit;
+}
+
+.post-content p {
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
 // Add spacing below code blocks for better separation
@@ -114,10 +122,8 @@ details.description:not([open]) summary::after {
 .anchor-link {
   opacity: 0;
   padding-left: 0.375em;
-  \-webkit-text-stroke: 1.75px white;
-  \-webkit-transition: opacity 0.2s ease-in-out 0.1s;
-  \-moz-transition: opacity 0.2s ease-in-out 0.1s;
-  \-ms-transition: opacity 0.2s ease-in-out 0.1s;
+  -webkit-text-stroke: 1.75px white;
+  transition: opacity 0.2s ease-in-out;
 }
 
 // Show anchor links when hovering over any heading level
@@ -130,6 +136,11 @@ h6:hover .anchor-link {
   opacity: 1;
 }
 
+@media (hover: none) {
+  .anchor-link {
+    opacity: 0.65;
+  }
+}
 
 // Style category tags with compact spacing and slightly larger text
 .category-tags {
@@ -194,8 +205,10 @@ h6:hover .anchor-link {
 
 // Make tables responsive with horizontal scrolling and compact styling
 
-table {
-  display: block !important;
+.post-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   white-space: nowrap;
   font-size: 75%;
@@ -236,6 +249,7 @@ table {
 .output_text.output_execute_result {
   pre{
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -248,8 +262,9 @@ table {
 //   }
 // }
 
-.output_wrapper{
-  overflow: scroll;
+.output_wrapper {
+  overflow: auto;
+  max-width: 100%;
 }
 
 // Custom sizing for orange-colored SVG icons

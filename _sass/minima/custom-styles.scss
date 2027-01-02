@@ -12,13 +12,6 @@
 
 /* style.css | https://adityassrana.github.io/blog/assets/css/style.css */
 
-@media screen and (min-width: 800px) {
-  .wrapper {
-    /* max-width: calc(800px - (30px * 2)); */
-    max-width: calc(860px - (30px * 2));
-  }
-}
-
 /* Custom post card styles to replace Primer CSS */
 .post-card {
   display: table;
@@ -125,16 +118,47 @@ html {
   }
 }
 
-@media screen and (max-width: 1320px) {
-  #scrollspy-toc {
-    display: none;
-  }
+@media screen and (max-width: 1319.99px) {
+  #scrollspy-toc { display: none; }
 }
 
-@media screen and (min-width: 1412px) {
-  #scrollspy-toc {
-    right: calc(50vw - 690px);
-  }
+@media screen and (min-width: 1320px) {
+  #scrollspy-toc { right: calc(50vw - 620px); }
 }
 
+/* ----- Reading style ----- */
+body {
+  font-family: "Iowan Old Style BT", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgb(40, 40, 40);
+  background-color: #fff;
+}
 
+@media screen and (min-width: 800px) {
+  .wrapper { max-width: 700px; }
+}
+
+.post-title       { font-size: 30px;   line-height: 1.4; }
+.post-content h1  { font-size: 30px;   line-height: 1.4; }
+.post-content h2  { font-size: 25.6px; line-height: 1.4; }
+.post-content h3  { font-size: 21px;   line-height: 1.4; }
+
+.page-description {
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgb(107, 104, 102);
+}
+
+pre, code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+code, code.highlighter-rouge { font-size: 0.85em; }
+pre { font-size: 14px; line-height: 1.5; }
+pre code { font-size: inherit; }
+
+/* readable comments and `self` */
+.highlight .c, .highlight .cm, .highlight .cp,
+.highlight .c1, .highlight .cs, .highlight .bp { color: #6e6b68; }
+
+/* the theme forces 12px */
+.footnotes, .footnotes p, .footnotes li { font-size: 14px !important; }
