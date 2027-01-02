@@ -136,3 +136,7 @@ body, td, th, tr, p, a {
   /* font-size: 14px; */
   font-size: 15px;
 }
+
+body, td, th, tr, p, a, strong, heading, papertitle, name {
+  font-family: "Iowan Old Style BT", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
